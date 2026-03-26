@@ -1,5 +1,5 @@
 <?php
-include "../config.php";
+include "../customer/config.php";
 
 if (!isset($_SESSION['admin'])) {
     header("Location: login.php");

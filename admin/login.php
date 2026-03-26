@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . '/../customer/config.php';
+include "../customer/config.php";
 
 if (isset($_SESSION['admin'])) {
     header("Location: dashboard.php");
@@ -22,10 +22,9 @@ if (isset($_POST['login'])) {
     } else {
         $error = "Invalid username or password";
     }
-
-    $stmt->close();
 }
 ?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -37,8 +36,8 @@ if (isset($_POST['login'])) {
     <div class="card" style="max-width:500px; margin:80px auto;">
         <h2>Admin Login</h2>
 
-        <?php if (isset($error)): ?>
-            <p style="color:red;"><?php echo htmlspecialchars($error); ?></p>
+        <?php if (isset($error)) : ?>
+            <p style="color:red;"><?php echo $error; ?></p>
         <?php endif; ?>
 
         <form method="POST">
@@ -51,9 +50,7 @@ if (isset($_POST['login'])) {
             <button type="submit" name="login" class="btn">Login</button>
         </form>
 
-        <p style="margin-top:20px;">
-            <strong>Default Login:</strong> admin / admin123
-        </p>
+        <p><strong>Default Admin:</strong> admin / admin123</p>
     </div>
 </div>
 </body>

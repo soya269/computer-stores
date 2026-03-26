@@ -1,60 +1,67 @@
 <?php
-include __DIR__ . '/../customer/config.php';
-
-if (!isset($_SESSION['admin'])) {
-    header("Location: login.php");
-    exit;
-}
+include "admin_auth.php";
 
 $result = $conn->query("SELECT * FROM products ORDER BY id DESC");
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Products</title>
-    <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="admin_style.css?v=5">
 </head>
 <body>
 
-<?php include 'admin_header.php'; ?>
+<header>
+    <div class="container nav">
+        <h2 class="admin-title">Admin Panel</h2>
+        <div class="nav-links">
+            <a href="dashboard.php">Dashboard</a>
+            <a href="products.php">Manage Products</a>
+            <a href="add_product.php">Add Product</a>
+            <a href="orders.php">Orders</a>
+            <a href="logout.php">Logout</a>
+        </div>
+    </div>
+</header>
 
 <div class="container">
-    <div class="card admin-card">
-        <h2>Manage Products</h2>
+    <div class="card">
+        <div class="page-header">
+            <h2 class="page-title">Manage Products</h2>
+            <a href="add_product.php" class="btn">Add New Product</a>
+        </div>
 
-        <a href="add_product.php" class="btn add-btn">Add New Product</a>
-
-        <table class="admin-table">
+        <table>
             <tr>
-                <th style="width:70px;">ID</th>
+                <th>ID</th>
+                <th>Image</th>
                 <th>Name</th>
-                <th style="width:160px;">Brand</th>
-                <th style="width:170px;">Price</th>
-                <th style="width:120px;">Stock</th>
-                <th style="width:220px;">Action</th>
+                <th>Brand</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Slider</th>
+                <th>Action</th>
             </tr>
 
-            <?php if ($result && $result->num_rows > 0): ?>
-                <?php while ($row = $result->fetch_assoc()): ?>
-                    <tr>
-                        <td><?php echo (int)$row['id']; ?></td>
-                        <td><?php echo htmlspecialchars($row['name']); ?></td>
-                        <td><?php echo htmlspecialchars($row['brand']); ?></td>
-                        <td>$<?php echo number_format($row['price'], 2); ?></td>
-                        <td><?php echo (int)$row['stock']; ?></td>
-                        <td>
-                            <div class="table-actions">
-                                <a href="edit_product.php?id=<?php echo (int)$row['id']; ?>" class="btn btn-sm">Edit</a>
-                                <a href="delete_product.php?id=<?php echo (int)$row['id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete this product?')">Delete</a>
-                            </div>
-                        </td>
-                    </tr>
-                <?php endwhile; ?>
-            <?php else: ?>
-                <tr>
-                    <td colspan="6">No products found.</td>
-                </tr>
-            <?php endif; ?>
+            <?php while ($row = $result->fetch_assoc()): ?>
+            <tr>
+                <td><?php echo (int)$row['id']; ?></td>
+                <td>
+                    <img class="product-thumb" src="<?php echo htmlspecialchars($row['image']); ?>" alt="<?php echo htmlspecialchars($row['name']); ?>">
+                </td>
+                <td><?php echo htmlspecialchars($row['name']); ?></td>
+                <td><?php echo htmlspecialchars($row['brand']); ?></td>
+                <td>$<?php echo number_format((float)$row['price'], 2); ?></td>
+                <td><?php echo (int)$row['stock']; ?></td>
+                <td><?php echo $row['is_viral'] ? 'Yes' : 'No'; ?></td>
+                <td>
+                    <a class="btn btn-secondary" href="edit_products.php?id=<?php echo (int)$row['id']; ?>">Edit</a>
+                    <a class="btn btn-danger" href="delete_product.php?id=<?php echo (int)$row['id']; ?>" onclick="return confirm('Delete this product?')">Delete</a>
+                </td>
+            </tr>
+            <?php endwhile; ?>
         </table>
     </div>
 </div>
